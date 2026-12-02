@@ -24,7 +24,7 @@ export const AuthProvider = ({ children }) => {
     try {
       await signInWithEmailAndPassword(
         auth,
-        process.env.REACT_APP_AUTH_EMAIL,
+        import.meta.env.VITE_AUTH_EMAIL,
         password
       );
       return true;

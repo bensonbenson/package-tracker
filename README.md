@@ -19,7 +19,7 @@ This is a WIP project, so while it's perfectly usable there might be weird bugs 
 
 ## How to get started
 
-This requires Firebase (Firestore + Authentication) [set up in GCP/Firebase](https://firebase.google.com/docs/firestore/quickstart#create).
+Requires Node.js `20.19+` or `22.12+` (Vite 8) and Firebase (Firestore + Authentication) [set up in GCP/Firebase](https://firebase.google.com/docs/firestore/quickstart#create).
 
 1. In Firebase Console, enable **Authentication → Sign-in method → Email/Password** and create one shared user (e.g. `shared@package-tracker.local`) with a strong password. Copy its **User UID**.
 2. Lock down **Firestore Database → Rules** to only that user's UID:
@@ -34,7 +34,7 @@ This requires Firebase (Firestore + Authentication) [set up in GCP/Firebase](htt
      }
    }
    ```
-3. Copy `.env.example` to `.env.local` and fill in your Firebase web app config and `REACT_APP_AUTH_EMAIL`.
+3. Copy `.env.example` to `.env.local` and fill in your Firebase web app config and `VITE_AUTH_EMAIL`.
 
 Then run:
 

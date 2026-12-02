@@ -5,14 +5,18 @@ import '../styles/Login.css';
 const Login = () => {
   const [password, setPassword] = useState('');
   const [isPasswordInvalid, setIsPasswordInvalid] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const { login } = useContext(AuthContext);
 
-  const handleLogin = (event) => {
+  const handleLogin = async (event) => {
     event.preventDefault();
+    setIsPasswordInvalid(false);
+    setIsSubmitting(true);
 
-    const success = login(password);
+    const success = await login(password);
     if (!success) {
       setIsPasswordInvalid(true);
+      setIsSubmitting(false);
     }
   };
 
@@ -26,7 +30,7 @@ const Login = () => {
             name="password"
             onChange={(e) => setPassword(e.target.value)}
           />
-          <input type="submit" value="Submit" />
+          <input type="submit" value="Submit" disabled={isSubmitting} />
         </div>
       </form>
       {isPasswordInvalid && (

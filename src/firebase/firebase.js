@@ -1,4 +1,5 @@
 import { initializeApp } from 'firebase/app';
+import { getAuth } from 'firebase/auth';
 import {
   getFirestore,
   collection,
@@ -7,11 +8,19 @@ import {
   updateDoc,
   setDoc,
 } from 'firebase/firestore';
-import { creds } from './firebaseCreds';
-import { v4 as uuidv4 } from 'uuid';
 
-const firebaseApp = initializeApp(creds);
+const firebaseConfig = {
+  apiKey: process.env.REACT_APP_FIREBASE_API_KEY,
+  authDomain: process.env.REACT_APP_FIREBASE_AUTH_DOMAIN,
+  projectId: process.env.REACT_APP_FIREBASE_PROJECT_ID,
+  storageBucket: process.env.REACT_APP_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: process.env.REACT_APP_FIREBASE_MESSAGING_SENDER_ID,
+  appId: process.env.REACT_APP_FIREBASE_APP_ID,
+};
 
+const firebaseApp = initializeApp(firebaseConfig);
+
+const auth = getAuth(firebaseApp);
 const db = getFirestore(firebaseApp);
 
 export const packageCollection = collection(db, 'packages');
@@ -19,7 +28,7 @@ export const packageCollection = collection(db, 'packages');
 // Add a package to firestore
 // Using 'setDoc' instead of 'addDoc' so we can manage the document id
 export const addPackage = async (name, trackingNum, carrier) => {
-  const id = uuidv4();
+  const id = crypto.randomUUID();
   const date = new Date();
 
   const packageItem = {
@@ -71,4 +80,4 @@ export const updatePackageItem = async (packageItem) => {
   }
 };
 
-export { db };
+export { auth, db };

@@ -1,5 +1,10 @@
 import React, { createContext, useState, useEffect } from 'react';
-import { authPassword } from '../password';
+import {
+  onAuthStateChanged,
+  signInWithEmailAndPassword,
+  signOut,
+} from 'firebase/auth';
+import { auth } from '../firebase/firebase';
 
 export const AuthContext = createContext();
 
@@ -8,27 +13,27 @@ export const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Check if already authenticated via localStorage
-    const authStatus = localStorage.getItem('packagetracker');
-    if (authStatus === 'token') {
-      setIsAuthenticated(true);
-    }
-    setLoading(false);
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      setIsAuthenticated(Boolean(user));
+      setLoading(false);
+    });
+    return unsubscribe;
   }, []);
 
-  const login = (password) => {
-    if (password === authPassword.password) {
-      localStorage.setItem('packagetracker', 'token');
-      setIsAuthenticated(true);
+  const login = async (password) => {
+    try {
+      await signInWithEmailAndPassword(
+        auth,
+        process.env.REACT_APP_AUTH_EMAIL,
+        password
+      );
       return true;
+    } catch {
+      return false;
     }
-    return false;
   };
 
-  const logout = () => {
-    setIsAuthenticated(false);
-    localStorage.removeItem('packagetracker');
-  };
+  const logout = () => signOut(auth);
 
   const value = {
     isAuthenticated,
